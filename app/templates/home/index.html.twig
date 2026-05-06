@@ -1,0 +1,32 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+{% endblock %}
+
+{% block body %}
+<nav>
+    <div class="logo">MonApp</div>
+    <div class="nav-links">
+        {% if app.user %}
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('app_admin') }}" class="btn-register">Espace admin</a>
+            {% else %}
+                <a href="{{ path('app_user') }}" class="btn-register">Mon espace</a>
+            {% endif %}
+            <span class="user-email">{{ app.user.email }}</span>
+            <a href="{{ path('app_logout') }}" class="btn-login">Se déconnecter</a>
+        {% else %}
+            <a href="{{ path('app_register') }}" class="btn-register">S'inscrire</a>
+            <a href="{{ path('app_login') }}" class="btn-login">Se connecter</a>
+        {% endif %}
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Bienvenue</h1>
+    <p>Une application Symfony propre et moderne.</p>
+</section>
+{% endblock %}

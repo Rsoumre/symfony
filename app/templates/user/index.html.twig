@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace utilisateur{% endblock %}
+
+{% block body %}
+<h1>Bienvenue {{ app.user.email }}</h1>
+<p>Vous êtes connecté en tant qu'utilisateur.</p>
+<a href="{{ path('app_logout') }}">Se déconnecter</a>
+{% endblock %}
